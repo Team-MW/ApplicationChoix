@@ -1,0 +1,7 @@
+.DS_Store
+.swiftpm/
+*.xcworkspace
+xcuserdata/
+DerivedData/
+.build/
+Package.resolved
