@@ -6,7 +6,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                // Fond dégradé amélioré
+                // Fond dégradé
                 LinearGradient(
                     colors: [
                         Color(red: 75/255, green: 0/255, blue: 130/255),
@@ -17,7 +17,7 @@ struct ContentView: View {
                 )
                 .ignoresSafeArea()
                 
-                // Cercles décoratifs en arrière-plan
+                // Cercles décoratifs
                 Circle()
                     .fill(Color.white.opacity(0.05))
                     .frame(width: 300, height: 300)
@@ -29,8 +29,28 @@ struct ContentView: View {
                     .offset(x: 150, y: 350)
                 
                 VStack(spacing: 0) {
-                    // En-tête
+                    // En-tête avec bouton Premium
                     VStack(spacing: 12) {
+                        HStack {
+                            Spacer()
+                            NavigationLink(destination: PremiumView()) {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "crown.fill")
+                                        .foregroundColor(.yellow)
+                                    Text("Premium")
+                                        .font(.subheadline)
+                                        .fontWeight(.semibold)
+                                        .foregroundColor(.yellow)
+                                }
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 8)
+                                .background(Color.white.opacity(0.1))
+                                .cornerRadius(20)
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 40)
+                        
                         Image(systemName: "gamecontroller.fill")
                             .font(.system(size: 50))
                             .foregroundColor(.yellow)
@@ -44,10 +64,9 @@ struct ContentView: View {
                             .font(.subheadline)
                             .foregroundColor(.white.opacity(0.7))
                     }
-                    .padding(.top, 60)
                     .padding(.bottom, 30)
                     
-                    // Grille de jeux avec ScrollView
+                    // Grille de jeux
                     ScrollView {
                         LazyVGrid(columns: [
                             GridItem(.flexible(), spacing: 20),
@@ -107,7 +126,6 @@ struct GameCard: View {
     var body: some View {
         NavigationLink(destination: destination) {
             VStack(spacing: 15) {
-                // Icône avec cercle de fond
                 ZStack {
                     Circle()
                         .fill(color.opacity(0.2))
@@ -120,7 +138,6 @@ struct GameCard: View {
                         .foregroundColor(color)
                 }
                 
-                // Textes
                 VStack(spacing: 4) {
                     Text(title)
                         .font(.system(size: 16, weight: .bold))
@@ -175,3 +192,4 @@ struct GameCard: View {
 #Preview {
     ContentView()
 }
+
